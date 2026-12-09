@@ -1,4 +1,4 @@
-export default function Cup({ label }) {
+export default function Cup({ label, fill = 1 }) {
   return (
     <svg viewBox="0 0 440 440" role="img" aria-label={label}>
       <defs>
@@ -40,30 +40,38 @@ export default function Cup({ label }) {
         </filter>
       </defs>
 
-      <ellipse cx="222" cy="300" rx="196" ry="150" fill="#120b07" opacity="0.55" filter="url(#soft)" />
-
-      <circle cx="220" cy="220" r="200" fill="url(#saucerG)" />
-      <circle cx="220" cy="220" r="196" fill="none" stroke="#ffffff" strokeOpacity="0.55" strokeWidth="2" />
-      <circle cx="220" cy="220" r="152" fill="none" stroke="#8d7256" strokeOpacity="0.16" strokeWidth="2" />
-
-      <ellipse cx="356" cy="220" rx="50" ry="78" fill="none" stroke="url(#handleG)" strokeWidth="32" filter="url(#handleShadow)" />
-      <ellipse cx="356" cy="220" rx="50" ry="78" fill="none" stroke="#7d6247" strokeOpacity="0.2" strokeWidth="1.6" />
-
-      <g filter="url(#cupShadow)">
-        <circle cx="220" cy="220" r="150" fill="url(#cupG)" />
-      </g>
-      <circle cx="220" cy="220" r="146" fill="none" stroke="#8d7256" strokeOpacity="0.14" strokeWidth="2" />
-
-      <g filter="url(#wobble)">
-        <circle cx="220" cy="220" r="134" fill="url(#foamG)" />
-        <circle cx="220" cy="220" r="114" fill="url(#cremaG)" />
+      <g className="cup__saucer">
+        <ellipse cx="222" cy="300" rx="196" ry="150" fill="#120b07" opacity="0.55" filter="url(#soft)" />
+        <circle cx="220" cy="220" r="200" fill="url(#saucerG)" />
+        <circle cx="220" cy="220" r="196" fill="none" stroke="#ffffff" strokeOpacity="0.55" strokeWidth="2" />
+        <circle cx="220" cy="220" r="152" fill="none" stroke="#8d7256" strokeOpacity="0.16" strokeWidth="2" />
       </g>
 
-      <ellipse cx="188" cy="176" rx="46" ry="30" fill="#ffffff" opacity="0.14" filter="url(#soft)" />
-      <path d="M 196 258 A 52 52 0 0 1 258 200" fill="none" stroke="#ffffff" strokeOpacity="0.13" strokeWidth="7" strokeLinecap="round" />
-      <circle cx="252" cy="268" r="4" fill="#ffffff" opacity="0.18" />
-      <circle cx="264" cy="252" r="2.6" fill="#ffffff" opacity="0.14" />
-      <circle cx="176" cy="252" r="3" fill="#ffffff" opacity="0.12" />
+      <g className="cup__body">
+        <ellipse cx="356" cy="220" rx="50" ry="78" fill="none" stroke="url(#handleG)" strokeWidth="32" filter="url(#handleShadow)" />
+        <ellipse cx="356" cy="220" rx="50" ry="78" fill="none" stroke="#7d6247" strokeOpacity="0.2" strokeWidth="1.6" />
+        <g filter="url(#cupShadow)">
+          <circle cx="220" cy="220" r="150" fill="url(#cupG)" />
+        </g>
+        <circle cx="220" cy="220" r="146" fill="none" stroke="#8d7256" strokeOpacity="0.14" strokeWidth="2" />
+      </g>
+
+      <g className="cup__fill">
+        <g
+          className="cup__coffee"
+          style={{ transform: `scale(${fill})`, transformOrigin: "220px 220px" }}
+        >
+          <g filter="url(#wobble)">
+            <circle cx="220" cy="220" r="134" fill="url(#foamG)" />
+            <circle cx="220" cy="220" r="114" fill="url(#cremaG)" />
+          </g>
+          <ellipse cx="188" cy="176" rx="46" ry="30" fill="#ffffff" opacity="0.14" filter="url(#soft)" />
+          <path d="M 196 258 A 52 52 0 0 1 258 200" fill="none" stroke="#ffffff" strokeOpacity="0.13" strokeWidth="7" strokeLinecap="round" />
+          <circle cx="252" cy="268" r="4" fill="#ffffff" opacity="0.18" />
+          <circle cx="264" cy="252" r="2.6" fill="#ffffff" opacity="0.14" />
+          <circle cx="176" cy="252" r="3" fill="#ffffff" opacity="0.12" />
+        </g>
+      </g>
     </svg>
   );
 }

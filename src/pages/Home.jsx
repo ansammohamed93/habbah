@@ -66,7 +66,7 @@ export default function Home() {
           ))}
         </div>
         <div className="hero__cup">
-          <Cup label={h.imageAlt} />
+          <Cup label={h.imageAlt} fill={roast.fill} />
         </div>
       </section>
 
