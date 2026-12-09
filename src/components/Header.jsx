@@ -67,8 +67,7 @@ export default function Header() {
           </Link>
         </nav>
 
-        {open ? (
-          <div className="sheet">
+        <div className={"sheet" + (open ? " is-open" : "")} hidden={!open}>
             {ROUTES.map(([key, to]) => (
               <NavLink
                 key={key}
@@ -83,8 +82,7 @@ export default function Header() {
             <Link to="/box" className="sheet__cta" onClick={() => setOpen(false)}>
               {t.common.order}
             </Link>
-          </div>
-        ) : null}
+        </div>
 
         <div className="header__tools">
           <button type="button" className="header__icon" onClick={toggle} aria-label={t.common.langLabel}>
