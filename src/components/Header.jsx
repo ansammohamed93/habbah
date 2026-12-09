@@ -19,6 +19,7 @@ export default function Header() {
   const scrolled = useScrolled(10);
   const [open, setOpen] = useState(false);
   const headerRef = useRef(null);
+  const sheetRef = useRef(null);
   const { pathname } = useLocation();
   const overHero = pathname === "/" && !scrolled;
 
@@ -27,7 +28,12 @@ export default function Header() {
     if (!open) return;
     const close = () => setOpen(false);
     const onKey = (e) => { if (e.key === "Escape") close(); };
-    const onDown = (e) => { if (headerRef.current && !headerRef.current.contains(e.target)) close(); };
+    const onDown = (e) => {
+      const inside =
+        (headerRef.current && headerRef.current.contains(e.target)) ||
+        (sheetRef.current && sheetRef.current.contains(e.target));
+      if (!inside) close();
+    };
     window.addEventListener("scroll", close, { passive: true });
     window.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onDown);
@@ -41,6 +47,7 @@ export default function Header() {
   useEffect(() => { setOpen(false); }, [pathname]);
 
   return (
+    <>
     <header className={"header " + (scrolled ? "is-scrolled" : "") + (overHero ? " header--hero" : "")} ref={headerRef}>
       <div className="container header__inner">
         <Link to="/" className="header__brand" onClick={() => setOpen(false)}>
@@ -62,27 +69,7 @@ export default function Header() {
               {t.nav[key]}
             </NavLink>
           ))}
-          <Link to="/box" className="btn btn--primary header__nav-cta" onClick={() => setOpen(false)}>
-            {t.common.order}
-          </Link>
         </nav>
-
-        <div className={"sheet" + (open ? " is-open" : "")} hidden={!open}>
-            {ROUTES.map(([key, to]) => (
-              <NavLink
-                key={key}
-                to={to}
-                end={to === "/"}
-                className="sheet__link"
-                onClick={() => setOpen(false)}
-              >
-                {t.nav[key]}
-              </NavLink>
-            ))}
-            <Link to="/box" className="sheet__cta" onClick={() => setOpen(false)}>
-              {t.common.order}
-            </Link>
-        </div>
 
         <div className="header__tools">
           <button type="button" className="header__icon" onClick={toggle} aria-label={t.common.langLabel}>
@@ -111,6 +98,7 @@ export default function Header() {
             type="button"
             className="header__burger"
             aria-expanded={open}
+            aria-controls="site-sheet"
             aria-label={t.common.menu}
             onClick={() => setOpen((o) => !o)}
           >
@@ -119,5 +107,23 @@ export default function Header() {
         </div>
       </div>
     </header>
+
+    <div id="site-sheet" className={"sheet" + (open ? " is-open" : "")} ref={sheetRef}>
+      {ROUTES.map(([key, to]) => (
+        <NavLink
+          key={key}
+          to={to}
+          end={to === "/"}
+          className="sheet__link"
+          onClick={() => setOpen(false)}
+        >
+          {t.nav[key]}
+        </NavLink>
+      ))}
+      <Link to="/box" className="sheet__cta" onClick={() => setOpen(false)}>
+        {t.common.order}
+      </Link>
+    </div>
+    </>
   );
 }
