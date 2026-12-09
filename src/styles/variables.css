@@ -1,0 +1,73 @@
+/* ألوان حَبّة: ورق كريمي، بن غامق، وطيني دافي. */
+:root {
+  --font-display: "Fraunces", "Amiri", Georgia, serif;
+  --font-body: "Cairo", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --bg: #fbf7ef;
+  --bg-alt: #f4ecdf;
+  --surface: #fffdf8;
+  --surface-2: #f8f1e5;
+  --surface-3: #eee3d2;
+
+  --text: #241c16;
+  --text-soft: #6f6257;
+  --border: #e2d6c3;
+
+  --primary: #5a3a22;
+  --primary-dark: #462c19;
+  --primary-soft: #f0e4d4;
+  --on-primary: #fdf9f2;
+
+  --accent: #b4622f;
+  --accent-soft: #f7e6d7;
+  --terracotta: #a8432f;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(36, 28, 22, .07);
+  --shadow-md: 0 14px 32px -22px rgba(36, 28, 22, .45);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 18px;
+  --space-5: 26px;
+  --space-6: 36px;
+  --space-7: 52px;
+  --space-8: 72px;
+
+  --container: 1160px;
+  --gutter: clamp(18px, 4vw, 40px);
+  --header-h: 66px;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --ring: 0 0 0 3px rgba(90, 58, 34, .22);
+}
+
+[data-theme="dark"] {
+  --bg: #15100c;
+  --bg-alt: #1b1511;
+  --surface: #1f1813;
+  --surface-2: #261e17;
+  --surface-3: #2e251c;
+
+  --text: #f3ece2;
+  --text-soft: #b3a495;
+  --border: #3a2f25;
+
+  --primary: #d9a97a;
+  --primary-dark: #e8bc91;
+  --primary-soft: #2f241a;
+  --on-primary: #1a120c;
+
+  --accent: #e08a54;
+  --accent-soft: #33251a;
+  --terracotta: #d07a5c;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-md: 0 18px 38px -22px rgba(0, 0, 0, .8);
+  --ring: 0 0 0 3px rgba(217, 169, 122, .3);
+}

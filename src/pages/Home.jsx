@@ -1,0 +1,210 @@
+import { Link } from "react-router-dom";
+import { useLang } from "../hooks/useLang.jsx";
+import { site } from "../content/site.js";
+import { items, groups } from "../content/items.js";
+import { usePageTitle } from "../hooks/usePageTitle.js";
+import { money } from "../lib/money.js";
+import Reveal from "../components/Reveal.jsx";
+import Icon from "../components/Icons.jsx";
+import "../styles/home.css";
+
+export default function Home() {
+  const { t, isAr } = useLang();
+  usePageTitle(null);
+  const h = t.hero;
+  const name = (i) => (isAr ? i.nameAr : i.nameEn);
+  const desc = (i) => (isAr ? i.descAr : i.descEn);
+
+  return (
+    <>
+      <section className="hero">
+        <div className="container hero__grid">
+          <div className="hero__copy">
+            <span className="eyebrow">{h.badge}</span>
+            <h1>{h.title}<em>{h.titleAccent}</em></h1>
+            <p className="hero__text">{h.text}</p>
+            <div className="hero__actions">
+              <Link to="/box" className="btn btn--primary">{h.primaryCta}</Link>
+              <a className="btn btn--ghost" href={"https://wa.me/" + site.whatsapp} target="_blank" rel="noopener noreferrer">
+                {h.secondaryCta}
+              </a>
+            </div>
+            <p className="hero__rating">
+              <strong dir="ltr">{h.stats.find((s) => s.label.includes(isAr ? "جوجل" : "Google"))?.value || "4.8"}</strong>
+              <span>{h.ratingLabel}</span>
+            </p>
+          </div>
+
+          <div className="hero__side">
+            <div className="hero__card">
+              <span className="hero__card-kicker">{h.cardTitle}</span>
+              <p>{h.cardText}</p>
+              <div className="hero__card-stats">
+                {h.stats.map((s) => (
+                  <div key={s.label}>
+                    <strong dir="ltr">{s.value}</strong>
+                    <small>{s.label}</small>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--tint">
+        <div className="container">
+          <Reveal>
+            <header className="section__head">
+              <span className="eyebrow">{t.menu.eyebrow}</span>
+              <h2>{t.menu.title}</h2>
+              <p>{t.menu.subtitle}</p>
+            </header>
+          </Reveal>
+          <div className="groups">
+            {groups.map((g, gi) => {
+              const group = t.menu.groups.find((x) => x.id === g);
+              const list = items.filter((i) => i.group === g);
+              return (
+                <Reveal key={g} delay={gi * 60}>
+                  <div className="group">
+                    <header className="group__head">
+                      <span className="group__icon"><Icon name={group.icon} size={20} /></span>
+                      <div>
+                        <h3>{group.title}</h3>
+                        <p>{group.caption}</p>
+                      </div>
+                    </header>
+                    <ul className="group__items">
+                      {list.map((it) => (
+                        <li key={it.slug}>
+                          <Link to={"/menu/" + it.slug}>
+                            <span>
+                              <strong>{name(it)}</strong>
+                              <small>{desc(it)}</small>
+                            </span>
+                            <b dir="ltr">{money(it.price)}</b>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+          <p className="section__note">{t.menu.note}</p>
+          <p className="section__link"><Link to="/menu">{t.nav.menu} ←</Link></p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container box-teaser">
+          <div>
+            <span className="eyebrow">{t.box.eyebrow}</span>
+            <h2>{t.box.title}</h2>
+            <p>{t.box.subtitle}</p>
+            <Link to="/box" className="btn btn--primary">{t.common.order}</Link>
+          </div>
+          <ul className="box-teaser__list">
+            {t.box.items.slice(0, 4).map((it) => (
+              <li key={it.id}>
+                <span className="box-teaser__icon"><Icon name={it.icon} size={20} /></span>
+                <span>
+                  <strong>{it.name}</strong>
+                  <small>{it.note}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section--tint">
+        <div className="container story-split">
+          <div>
+            <span className="eyebrow">{t.story.eyebrow}</span>
+            <h2>{t.story.title}</h2>
+            <p>{t.story.text}</p>
+            <blockquote className="story-quote">
+              {t.story.quote}
+              <cite>{t.story.quoteBy}</cite>
+            </blockquote>
+          </div>
+          <ul className="feature-list">
+            {t.story.features.map((f) => (
+              <li key={f.title}>
+                <span className="feature-list__icon"><Icon name={f.icon} size={20} /></span>
+                <div>
+                  <strong>{f.title}</strong>
+                  <p>{f.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <Reveal>
+            <header className="section__head">
+              <span className="eyebrow">{t.team.eyebrow}</span>
+              <h2>{t.team.title}</h2>
+              <p>{t.team.subtitle}</p>
+            </header>
+          </Reveal>
+          <ul className="team">
+            {t.team.items.map((p) => (
+              <li className="person" key={p.name}>
+                <span className="person__initials">{p.initials}</span>
+                <strong>{p.name}</strong>
+                <small>{p.role}</small>
+                <p>{p.bio}</p>
+                <span className="person__since">{t.team.sinceLabel} {p.since}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section--tint">
+        <div className="container">
+          <Reveal>
+            <header className="section__head">
+              <span className="eyebrow">{t.reviews.eyebrow}</span>
+              <h2>{t.reviews.title}</h2>
+              <p>{t.reviews.ratingText}</p>
+            </header>
+          </Reveal>
+          <div className="quotes">
+            {t.reviews.items.map((q, i) => (
+              <Reveal key={q.name} delay={i * 50}>
+                <figure className="quote">
+                  <blockquote>{q.quote}</blockquote>
+                  <figcaption>
+                    <span className="quote__initials">{q.initials}</span>
+                    <span>
+                      <strong>{q.name}</strong>
+                      <small>{q.tag}</small>
+                    </span>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="cta-band">
+        <div className="container cta-band__inner">
+          <div>
+            <h2>{t.visit.title}</h2>
+            <p>{t.visit.subtitle}</p>
+          </div>
+          <Link to="/visit" className="btn btn--primary">{t.common.reserve}</Link>
+        </div>
+      </section>
+    </>
+  );
+}
