@@ -4,7 +4,7 @@
   position: sticky;
   inset-block-start: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  background: transparent;
   backdrop-filter: blur(10px);
   border-block-end: 1px solid transparent;
   transition: border-color .25s var(--ease), background-color .25s var(--ease);
@@ -123,3 +123,28 @@
   .header__link { font-size: 1rem; }
   .header__nav .header__nav-cta { display: inline-flex; margin-block-start: 10px; }
 }
+
+/* فوق هيرو المحمصة: الهيدر بياخد ألوان الحقل الغامق. */
+.header--hero { background: transparent; border-block-end-color: transparent; }
+.header--hero .header__brand strong,
+.header--hero .header__icon { color: #f4ece1; }
+.header--hero .header__link { color: rgba(244, 236, 225, .72); }
+.header--hero .header__link.is-active,
+.header--hero .header__link:hover { color: #f4ece1; }
+.header--hero .header__icon,
+.header--hero .header__burger {
+  color: #f4ece1;
+  background: transparent;
+  border-color: rgba(244, 236, 225, .24);
+}
+.header--hero .header__burger span { background: #f4ece1; }
+.header--hero .btn--primary { color: #241812; background: #f4ece1; }
+
+.header__brand strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 400; }
+.header__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(192, 131, 82, .16); }
+.header--hero .header__dot { background: #c08352; }
+.header__brand { gap: 9px; }
+.header__brand small { display: none; }
+
+.header__burger { display: none; border-radius: 50%; }
+.header__burger span { width: 15px; height: 1px; margin: 4px auto; }

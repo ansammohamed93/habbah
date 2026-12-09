@@ -20,6 +20,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const headerRef = useRef(null);
   const { pathname } = useLocation();
+  const overHero = pathname === "/" && !scrolled;
 
   // القائمة بتقفل لوحدها: سكرول، تغيير صفحة، Escape، أو ضغط براها.
   useEffect(() => {
@@ -40,14 +41,11 @@ export default function Header() {
   useEffect(() => { setOpen(false); }, [pathname]);
 
   return (
-    <header className={"header " + (scrolled ? "is-scrolled" : "")} ref={headerRef}>
+    <header className={"header " + (scrolled ? "is-scrolled" : "") + (overHero ? " header--hero" : "")} ref={headerRef}>
       <div className="container header__inner">
         <Link to="/" className="header__brand" onClick={() => setOpen(false)}>
-          <span className="header__mark" aria-hidden="true">ح</span>
-          <span>
-            <strong>{t.common.shopName}</strong>
-            <small>{t.common.shopSuffix}</small>
-          </span>
+          <strong>{t.common.shopName}</strong>
+          <i className="header__dot" aria-hidden="true" />
         </Link>
 
         <nav className={"header__nav " + (open ? "is-open" : "")}>
@@ -97,7 +95,7 @@ export default function Header() {
             aria-label={t.common.menu}
             onClick={() => setOpen((o) => !o)}
           >
-            <span /> <span /> <span />
+            <span /> <span />
           </button>
         </div>
       </div>

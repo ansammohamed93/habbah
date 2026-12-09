@@ -28,9 +28,9 @@ export const content = {
   },
   "hero": {
     "badge": "Roastery and stone bakehouse in Alexandria, Alexandria",
-    "title": "Coffee roasted every week,",
-    "titleAccent": "bread fresh out of the oven",
-    "text": "Habbah is a small roastery and a bakery at the same table. We buy green coffee from small farms, roast it in small batches, and bake sourdough with a natural starter every morning.",
+    "title": "Beans roasted in batches,",
+    "titleAccent": "bread straight off the stone",
+    "text": "Roasted in small batches, dough left overnight before the oven.",
     "primaryCta": "Build your breakfast box",
     "secondaryCta": "Chat on WhatsApp",
     "imageAlt": "A flat white on a wooden table next to a butter croissant",

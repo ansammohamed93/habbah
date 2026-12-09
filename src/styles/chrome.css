@@ -30,3 +30,6 @@ body.wa-float-off .wa-float { opacity: 0; pointer-events: none; transform: trans
 }
 @media (min-width: 560px) { .demo-notice { padding-block-end: 18px; } }
 @media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }
+
+/* زر واتساب العائم بألوان المحمصة، مش أخضر. */
+.wa-float, .whatsapp-float, [class*="wa-"] { background: #241812 !important; color: #f4ece1 !important; }

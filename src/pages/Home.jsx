@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
 import { site } from "../content/site.js";
@@ -6,49 +7,66 @@ import { usePageTitle } from "../hooks/usePageTitle.js";
 import { money } from "../lib/money.js";
 import Reveal from "../components/Reveal.jsx";
 import Icon from "../components/Icons.jsx";
+import Cup from "../components/Cup.jsx";
+import { roasts } from "../content/roasts.js";
 import "../styles/home.css";
 
 export default function Home() {
   const { t, isAr } = useLang();
   usePageTitle(null);
+  const [roastId, setRoastId] = useState("mid");
+  const roastCopy = roasts[isAr ? "ar" : "en"];
+  const roast = roastCopy.items.find((r) => r.id === roastId);
   const h = t.hero;
   const name = (i) => (isAr ? i.nameAr : i.nameEn);
   const desc = (i) => (isAr ? i.descAr : i.descEn);
 
   return (
     <>
-      <section className="hero">
-        <div className="container hero__grid">
-          <div className="hero__copy">
-            <span className="eyebrow">{h.badge}</span>
-            <h1>{h.title}<em>{h.titleAccent}</em></h1>
-            <p className="hero__text">{h.text}</p>
-            <div className="hero__actions">
-              <Link to="/box" className="btn btn--primary">{h.primaryCta}</Link>
-              <a className="btn btn--ghost" href={"https://wa.me/" + site.whatsapp} target="_blank" rel="noopener noreferrer">
-                {h.secondaryCta}
-              </a>
-            </div>
-            <p className="hero__rating">
-              <strong dir="ltr">{h.stats.find((s) => s.label.includes(isAr ? "جوجل" : "Google"))?.value || "4.8"}</strong>
-              <span>{h.ratingLabel}</span>
-            </p>
-          </div>
-
-          <div className="hero__side">
-            <div className="hero__card">
-              <span className="hero__card-kicker">{h.cardTitle}</span>
-              <p>{h.cardText}</p>
-              <div className="hero__card-stats">
-                {h.stats.map((s) => (
-                  <div key={s.label}>
-                    <strong dir="ltr">{s.value}</strong>
-                    <small>{s.label}</small>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+      <section
+        className="hero"
+        style={{
+          "--hero-field": roast.field,
+          "--hero-crema-1": roast.crema1,
+          "--hero-crema-2": roast.crema2,
+          "--hero-glow": roast.glow,
+          "--hero-accent": roast.accent,
+        }}
+      >
+        <p className="hero__eyebrow">{h.badge}</p>
+        <h1>
+          {h.title}
+          <em>{h.titleAccent}</em>
+        </h1>
+        <p className="hero__text">{h.text}</p>
+        <div className="hero__actions">
+          <Link to="/box" className="hero__cta">{h.primaryCta}</Link>
+          <a
+            className="hero__link"
+            href={"https://wa.me/" + site.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {h.secondaryCta}
+          </a>
+        </div>
+        <div className="hero__roast">
+          <span>{roastCopy.label}</span>
+          <span className="rule" />
+          {roastCopy.items.map((it) => (
+            <button
+              key={it.id}
+              type="button"
+              aria-pressed={roastId === it.id}
+              onClick={() => setRoastId(it.id)}
+            >
+              <i style={{ background: it.crema1 }} />
+              {it.name}
+            </button>
+          ))}
+        </div>
+        <div className="hero__cup">
+          <Cup label={h.imageAlt} />
         </div>
       </section>
 
