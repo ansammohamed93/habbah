@@ -478,5 +478,4 @@ export const content = {
     "rights": "All rights reserved",
     "credit": "Designed and developed by {name}"
   },
-  "demo": "This is a demo built to show the design. The menu, prices and reviews come from the original demo build, and any box order or booking here does not reach a real shop."
 };
