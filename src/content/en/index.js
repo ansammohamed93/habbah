@@ -6,7 +6,7 @@ export const content = {
     "shopName": "Habbah",
     "shopNameEn": "Habbah",
     "shopSuffix": "Roastery and Bakehouse",
-    "city": "Alexandria, Alexandria",
+    "city": "Alexandria, Egypt",
     "currency": "EGP",
     "order": "Build your box",
     "reserve": "Book a table",
@@ -27,8 +27,8 @@ export const content = {
     "contact": "Visit"
   },
   "hero": {
-    "badge": "Roastery and stone bakehouse in Alexandria, Alexandria",
-    "title": "Beans roasted in batches,",
+    "badge": "Roastery and stone bakehouse in Alexandria, Egypt",
+    "title": "Beans roasted in batches, ",
     "titleAccent": "bread straight off the stone",
     "text": "Roasted in small batches, dough left overnight before the oven.",
     "primaryCta": "Build your breakfast box",
@@ -271,7 +271,7 @@ export const content = {
   "story": {
     "eyebrow": "Our story",
     "title": "A small roastery, and an oven that wakes up before us",
-    "text": "We started in 2019 with a coffee cart on a Alexandria pavement. Today Habbah roasts three kilos at a time and the stone oven bakes sixty sourdough loaves a day. We roast our own coffee so we know exactly what is in the cup, and we bake with a natural starter that takes hours, not minutes.",
+    "text": "We started in 2019 with a coffee cart on a pavement in Alexandria. Today Habbah roasts three kilos at a time and the stone oven bakes sixty sourdough loaves a day. We roast our own coffee so we know exactly what is in the cup, and we bake with a natural starter that takes hours, not minutes.",
     "imageAlt": "Illustration of a sourdough loaf and a bag of coffee on a wooden shelf",
     "quote": "“Coffee is roasted once a week and bread is baked every day. Nothing waits.”",
     "quoteBy": "Marwan El-Shazly, head roaster",
@@ -471,7 +471,7 @@ export const content = {
     "deliveryNote": "Delivery inside Alexandria until 6 PM."
   },
   "footer": {
-    "about": "A specialty coffee roastery and stone bakehouse in Alexandria, Alexandria. Roasted weekly, baked every day.",
+    "about": "A specialty coffee roastery and stone bakehouse in Alexandria, Egypt. Roasted weekly, baked every day.",
     "linksTitle": "Quick links",
     "contactTitle": "Contact",
     "hoursTitle": "Opening hours",

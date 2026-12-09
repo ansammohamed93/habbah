@@ -28,44 +28,47 @@ export default function Home() {
         style={{
           "--hero-field": roast.field,
           "--hero-crema-1": roast.crema1,
+          "--hero-brew": roast.brew,
           "--hero-crema-2": roast.crema2,
           "--hero-glow": roast.glow,
           "--hero-accent": roast.accent,
         }}
       >
-        <p className="hero__eyebrow">{h.badge}</p>
-        <h1>
-          {h.title}
-          <em>{h.titleAccent}</em>
-        </h1>
-        <p className="hero__text">{h.text}</p>
-        <div className="hero__actions">
-          <Link to="/box" className="hero__cta">{h.primaryCta}</Link>
-          <a
-            className="hero__link"
-            href={"https://wa.me/" + site.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {h.secondaryCta}
-          </a>
-        </div>
-        <div className="hero__roast">
-          <span>{roastCopy.label}</span>
-          <span className="rule" />
-          {roastCopy.items.map((it) => (
-            <button
-              key={it.id}
-              type="button"
-              aria-pressed={roastId === it.id}
-              onClick={() => setRoastId(it.id)}
+        <div className="hero__copy">
+          <p className="hero__eyebrow">{h.badge}</p>
+          <h1>
+            {h.title}
+            <em>{h.titleAccent}</em>
+          </h1>
+          <p className="hero__text">{h.text}</p>
+          <div className="hero__actions">
+            <Link to="/box" className="hero__cta">{h.primaryCta}</Link>
+            <a
+              className="hero__link"
+              href={"https://wa.me/" + site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <i style={{ background: it.crema1 }} />
-              {it.name}
-            </button>
-          ))}
+              {h.secondaryCta}
+            </a>
+          </div>
+          <div className="hero__roast">
+            <span>{roastCopy.label}</span>
+            <span className="rule" />
+            {roastCopy.items.map((it) => (
+              <button
+                key={it.id}
+                type="button"
+                aria-pressed={roastId === it.id}
+                onClick={() => setRoastId(it.id)}
+              >
+                <i style={{ background: it.crema1 }} />
+                {it.name}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="hero__cup">
+        <div className="hero__art">
           <Cup label={h.imageAlt} fill={roast.fill} />
         </div>
       </section>

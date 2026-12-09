@@ -5,6 +5,7 @@
   --hero-ink: #f4ece1;
   --hero-muted: #c9b6a3;
   --hero-crema-1: #c08352;
+  --hero-brew: #5a3018;
   --hero-crema-2: #7a4a28;
   --hero-glow: rgba(198, 140, 86, .38);
   --hero-accent: #c08352;
@@ -14,11 +15,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
   min-height: 100svh;
   margin-block-start: calc(-1 * var(--header-h));
   overflow: hidden;
-  padding: calc(var(--header-h) + clamp(22px, 5vh, 64px)) var(--gutter) 0;
+  padding: calc(var(--header-h) + clamp(14px, 4vh, 56px)) var(--gutter) clamp(8px, 2.2vh, 30px);
   text-align: center;
   color: var(--hero-ink);
   background-color: var(--hero-field);
@@ -28,10 +28,36 @@
   transition: background-color .7s var(--ease);
 }
 
+/* منطقتان: الكلام فوق في مكانه، والرسمة تحت في المكان اللي فاضل. */
+.hero__copy {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.hero__art {
+  flex: 1 1 auto;
+  position: relative;
+  width: 100%;
+  min-height: 150px;
+}
+.hero__art svg {
+  position: absolute;
+  inset-block: 0 0;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  max-width: min(86%, 470px);
+  transform: translateX(-50%);
+  overflow: visible;
+}
+
 .hero__eyebrow { font-size: .8rem; color: var(--hero-muted); }
 
 .hero h1 {
-  margin: clamp(12px, 2.2vh, 22px) 0 0;
+  margin: clamp(10px, 2vh, 20px) 0 0;
   font-size: clamp(2rem, 4.2vw, 3.6rem);
   font-weight: 400;
   line-height: 1.26;
@@ -40,7 +66,7 @@
 .hero h1 em { font-style: normal; color: var(--hero-accent); transition: color .7s var(--ease); }
 
 .hero__text {
-  margin: clamp(10px, 1.8vh, 18px) 0 0;
+  margin: clamp(8px, 1.6vh, 16px) 0 0;
   max-width: 34ch;
   font-size: clamp(.86rem, 1.1vw, .95rem);
   line-height: 1.9;
@@ -51,7 +77,7 @@
   display: flex;
   align-items: center;
   gap: 22px;
-  margin-block-start: clamp(18px, 3vh, 30px);
+  margin-block-start: clamp(14px, 2.6vh, 28px);
 }
 .hero__cta {
   padding: 14px 30px;
@@ -76,7 +102,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-block-start: clamp(16px, 2.6vh, 26px);
+  margin-block-start: clamp(12px, 2.2vh, 24px);
   font-size: .76rem;
   color: var(--hero-muted);
 }
@@ -97,58 +123,50 @@
 .hero__roast i { width: 14px; height: 14px; border-radius: 50%; }
 .hero__roast span.rule { width: 1px; height: 12px; background: rgba(244, 236, 225, .18); }
 
-.hero__cup {
-  position: absolute;
-  left: 50%;
-  bottom: -15%;
-  width: min(34vw, 430px);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  pointer-events: none;
-  animation: cup-rise .7s cubic-bezier(.16, .84, .24, 1) both;
+/* الصبّة: الكوب من الجناب، والقهوة بتنزل وتعلّى. مرة واحدة عند الفتح. */
+.cup__glass { animation: cup-glass .6s cubic-bezier(.2, .7, .3, 1) both; }
+.cup__stream {
+  transform-box: view-box;
+  transform-origin: 180px 0;
+  animation: cup-pour 1.15s cubic-bezier(.4, 0, .5, 1) .2s both;
 }
+.cup__rise { animation: cup-rise 1s cubic-bezier(.33, .06, .2, 1) .42s both; }
+.cup__liquid { transition: transform .75s cubic-bezier(.33, .06, .2, 1); }
 
-/* المسرح: طبق، وبعده الفنجان، وبعده القهوة. مرة واحدة عند الفتح. */
-.cup__saucer,
-.cup__body,
-.cup__fill { transform-origin: 220px 220px; }
-.cup__saucer { animation: cup-saucer .5s cubic-bezier(.2, .7, .3, 1) both; }
-.cup__body { animation: cup-body .45s cubic-bezier(.2, .7, .3, 1) .34s both; }
-.cup__fill { animation: cup-fill .55s cubic-bezier(.2, .7, .3, 1) .72s both; }
-.cup__coffee { transition: transform .55s cubic-bezier(.2, .7, .3, 1); }
 
-@keyframes cup-saucer {
-  from { opacity: 0; transform: scale(.94); }
-  to { opacity: 1; transform: scale(1); }
-}
-@keyframes cup-body {
-  from { opacity: 0; transform: translateY(-14px) scale(.97); }
+@keyframes cup-glass {
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes cup-fill {
-  from { opacity: 0; transform: scale(.2); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes cup-pour {
+  0% { opacity: 0; transform: scaleY(0); }
+  14% { opacity: 1; transform: scaleY(1); }
+  76% { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(1); }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .cup__saucer, .cup__body, .cup__fill { animation: none; }
-  .cup__coffee { transition: none; }
-}
-.hero__cup svg { display: block; width: 100%; height: 100%; overflow: visible; }
-
 @keyframes cup-rise {
-  from { transform: translate(-50%, 46px); opacity: 0; }
-  to { transform: translate(-50%, 0); opacity: 1; }
+  from { transform: translateY(138px); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cup__glass, .cup__stream, .cup__rise { animation: none; }
+  .cup__stream { opacity: 0; }
+  .cup__liquid { transition: none; }
 }
 
 @media (max-width: 900px) {
-  .hero { min-height: 100svh; padding-block-start: calc(var(--header-h) + clamp(14px, 3vh, 30px)); }
+  .hero { padding-block-start: calc(var(--header-h) + clamp(12px, 2.6vh, 28px)); }
   .hero h1 { font-size: clamp(1.6rem, 7.4vw, 2.2rem); }
-  .hero__cup { width: 72vw; bottom: 8%; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero__cup { animation: none; }
+@media (max-height: 730px) {
+  .hero { padding-block-start: calc(var(--header-h) + 10px); padding-block-end: 10px; }
+  .hero h1 { margin-block-start: 8px; font-size: clamp(1.45rem, 6.4vw, 2rem); }
+  .hero__text { margin-block-start: 6px; font-size: .8rem; line-height: 1.75; }
+  .hero__actions { margin-block-start: 12px; }
+  .hero__cta { padding: 11px 24px; }
+  .hero__roast { margin-block-start: 10px; }
+  .hero__art { min-height: 140px; }
 }
 
 /* بقية الصفحة: أسطح مسطحة، خطوط رفيعة، مساحة أوسع. */
