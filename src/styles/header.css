@@ -146,5 +146,73 @@
 .header__brand { gap: 9px; }
 .header__brand small { display: none; }
 
-.header__burger { display: none; border-radius: 50%; }
+.header__burger { border-radius: 50%; }
 .header__burger span { width: 15px; height: 1px; margin: 4px auto; }
+
+/* على الموبايل: زرار القائمة لازم يفضل ظاهر مع باقي الأدوات. */
+@media (max-width: 940px) {
+  .header__burger { display: block; }
+  .header__tools { gap: 6px; }
+  .header__icon { min-width: 36px; }
+}
+
+/* درج الموبايل: ورقة غامقة بكامل العرض تحت الهيدر. */
+@media (max-width: 940px) {
+  .header__nav.is-open {
+    position: fixed;
+    inset-block-start: var(--header-h);
+    inset-inline: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 18px var(--gutter) 26px;
+    background: #1b120d;
+    border-block-end: 1px solid rgba(244, 236, 225, .14);
+    z-index: 60;
+  }
+  .header__nav.is-open .header__link {
+    width: 100%;
+    padding-block: 12px;
+    font-size: 1.05rem;
+    color: rgba(244, 236, 225, .78);
+    border-block-end: 1px solid rgba(244, 236, 225, .1);
+  }
+  .header__nav.is-open .header__link.is-active { color: #f4ece1; }
+  .header__nav.is-open .header__nav-cta {
+    display: inline-flex;
+    margin-block-start: 16px;
+    color: #1b120d;
+    background: #f4ece1;
+  }
+}
+
+/* ورقة القائمة على الموبايل. */
+.sheet {
+  position: fixed;
+  inset-block-start: var(--header-h);
+  inset-inline: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  padding: 14px var(--gutter) 24px;
+  background: #1b120d;
+  border-block-end: 1px solid rgba(244, 236, 225, .14);
+}
+.sheet__link {
+  padding-block: 13px;
+  font-size: 1.05rem;
+  color: rgba(244, 236, 225, .8);
+  border-block-end: 1px solid rgba(244, 236, 225, .1);
+}
+.sheet__link.is-active { color: #f4ece1; }
+.sheet__cta {
+  align-self: flex-start;
+  margin-block-start: 18px;
+  padding: 12px 24px;
+  font-size: .88rem;
+  color: #1b120d;
+  background: #f4ece1;
+  border-radius: var(--pill);
+}
+@media (min-width: 941px) { .sheet { display: none; } }

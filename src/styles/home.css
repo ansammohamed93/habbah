@@ -144,7 +144,7 @@
 @media (max-width: 900px) {
   .hero { min-height: 100svh; padding-block-start: calc(var(--header-h) + clamp(14px, 3vh, 30px)); }
   .hero h1 { font-size: clamp(1.6rem, 7.4vw, 2.2rem); }
-  .hero__cup { width: 72vw; bottom: 0; }
+  .hero__cup { width: 72vw; bottom: 8%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
