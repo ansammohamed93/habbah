@@ -123,35 +123,35 @@
 .hero__roast i { width: 14px; height: 14px; border-radius: 50%; }
 .hero__roast span.rule { width: 1px; height: 12px; background: rgba(244, 236, 225, .18); }
 
-/* الصبّة: الكوب من الجناب، والقهوة بتنزل وتعلّى. مرة واحدة عند الفتح. */
-.cup__glass { animation: cup-glass .6s cubic-bezier(.2, .7, .3, 1) both; }
-.cup__stream {
+/* الكوب بيستقر مكانه، والبخار بيعلى من القهوة على طول. */
+.cup__body { animation: cup-settle .8s cubic-bezier(.2, .7, .3, 1) both; }
+.cup__saucer { animation: cup-settle .9s cubic-bezier(.2, .7, .3, 1) both; }
+.cup__steam path {
+  fill: none;
+  stroke: var(--hero-ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0;
   transform-box: view-box;
-  transform-origin: 180px 0;
-  animation: cup-pour 1.15s cubic-bezier(.4, 0, .5, 1) .2s both;
+  transform-origin: 50% 100%;
+  animation: cup-steam 7s cubic-bezier(.4, 0, .5, 1) infinite;
 }
-.cup__rise { animation: cup-rise 1s cubic-bezier(.33, .06, .2, 1) .42s both; }
-.cup__liquid { transition: transform .75s cubic-bezier(.33, .06, .2, 1); }
+.cup__steam path:nth-child(2) { animation-duration: 8.4s; animation-delay: 1.1s; }
+.cup__steam path:nth-child(3) { animation-duration: 6.4s; animation-delay: 2.4s; }
 
-
-@keyframes cup-glass {
-  from { opacity: 0; transform: translateY(10px); }
+@keyframes cup-settle {
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes cup-pour {
-  0% { opacity: 0; transform: scaleY(0); }
-  14% { opacity: 1; transform: scaleY(1); }
-  76% { opacity: 1; transform: scaleY(1); }
-  100% { opacity: 0; transform: scaleY(1); }
-}
-@keyframes cup-rise {
-  from { transform: translateY(138px); }
-  to { transform: none; }
+@keyframes cup-steam {
+  0% { opacity: 0; transform: translate(0, 8px) scaleX(.85); }
+  22% { opacity: .38; }
+  62% { opacity: .3; }
+  100% { opacity: 0; transform: translate(-6px, -26px) scaleX(1.2); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cup__glass, .cup__stream, .cup__rise { animation: none; }
-  .cup__stream { opacity: 0; }
-  .cup__liquid { transition: none; }
+  .cup__body, .cup__saucer { animation: none; }
+  .cup__steam path { animation: none; opacity: .22; }
 }
 
 @media (max-width: 900px) {
