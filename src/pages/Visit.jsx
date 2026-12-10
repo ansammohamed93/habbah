@@ -75,8 +75,17 @@ export default function Visit() {
             <article className="visit-card">
               <span className="visit-card__icon"><Icon name="phone" size={20} /></span>
               <h3>{c.phoneTitle}</h3>
-              <p><a href={site.phoneHref} dir="ltr">{site.phone}</a></p>
-              <a href={"https://wa.me/" + site.whatsapp} target="_blank" rel="noopener noreferrer">{c.whatsappTitle}</a>
+              <div className="visit-icons">
+                <a className="visit-icon" href={site.phoneHref} aria-label={t.common.call}>
+                  <Icon name="phone" size={18} />
+                </a>
+                <a className="visit-icon" href={"https://wa.me/" + site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={t.common.whatsapp}>
+                  <Icon name="chat" size={18} />
+                </a>
+                <a className="visit-icon" href={"mailto:" + site.email} aria-label={site.email}>
+                  <Icon name="mail" size={18} />
+                </a>
+              </div>
             </article>
             <article className="visit-card">
               <span className="visit-card__icon"><Icon name="clock" size={20} /></span>

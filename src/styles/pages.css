@@ -126,3 +126,13 @@
 .inquiry__aside h3 { margin: 0 0 4px; font-size: .92rem; }
 .inquiry__aside p { margin: 0; font-size: .84rem; line-height: 1.85; color: var(--text-soft); }
 .visit-hours span, .visit-hours strong { white-space: nowrap; }
+
+.visit-icons { display: flex; gap: 8px; margin-block-start: 10px; }
+.visit-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
+}
+.visit-icon:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }

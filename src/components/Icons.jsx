@@ -26,6 +26,7 @@ const PATHS = {
   pin: "M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z M12 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z",
   phone: "M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3Z",
   mail: "M3 6h18v12H3V6Z M3 7l9 6 9-6",
+  chat: "M4 5h16v10.5H9.5L4 20V5Z M8.5 10.2h7",
 };
 
 export default function Icon({ name, size = 20, stroke = 1.6, className = "" }) {
