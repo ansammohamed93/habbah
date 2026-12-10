@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
 import { site } from "../content/site.js";
@@ -7,7 +7,7 @@ import { usePageTitle } from "../hooks/usePageTitle.js";
 import { money } from "../lib/money.js";
 import Reveal from "../components/Reveal.jsx";
 import Icon from "../components/Icons.jsx";
-import Cup from "../components/Cup.jsx";
+import PortfolioHero from "../components/PortfolioHero.jsx";
 import { roasts } from "../content/roasts.js";
 import "../styles/home.css";
 
@@ -16,32 +16,21 @@ export default function Home() {
   usePageTitle(null);
   const [roastId, setRoastId] = useState("mid");
   const roastCopy = roasts[isAr ? "ar" : "en"];
-  const roast = roastCopy.items.find((r) => r.id === roastId);
+  const loadSite = useCallback(() => import("../sites/habbah.js").then((module) => module.forRoast(roastId)), [roastId]);
   const h = t.hero;
   const name = (i) => (isAr ? i.nameAr : i.nameEn);
   const desc = (i) => (isAr ? i.descAr : i.descEn);
 
   return (
     <>
-      <section
-        className="hero"
-        style={{
-          "--hero-field": roast.field,
-          "--hero-crema-1": roast.crema1,
-          "--hero-brew": roast.brew,
-          "--hero-crema-2": roast.crema2,
-          "--hero-glow": roast.glow,
-          "--hero-accent": roast.accent,
-        }}
-      >
-        <div className="hero__copy">
-          <p className="hero__eyebrow">{h.badge}</p>
+      <PortfolioHero loadSite={loadSite}>
+          <p className="light-hero__kicker">{h.badge}</p>
           <h1>
             {h.title}
             <em>{h.titleAccent}</em>
           </h1>
-          <p className="hero__text">{h.text}</p>
-          <div className="hero__actions">
+          <p className="light-hero__line">{h.text}</p>
+          <div className="light-hero__actions">
             <Link to="/box" className="hero__cta">{h.primaryCta}</Link>
             <a
               className="hero__link"
@@ -67,11 +56,7 @@ export default function Home() {
               </button>
             ))}
           </div>
-        </div>
-        <div className="hero__art">
-          <Cup label={h.imageAlt} />
-        </div>
-      </section>
+      </PortfolioHero>
 
       <section className="section section--tint">
         <div className="container">
