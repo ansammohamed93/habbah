@@ -136,3 +136,5 @@
   transition: border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
 }
 .visit-icon:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+.inquiry__cta { display: inline-flex; align-items: center; justify-content: center; margin-block-start: 6px; }
