@@ -13,8 +13,8 @@
       "minutes": 2,
       "serves": "1",
       "ingredients": [
-        { "item": "Ethiopian beans", "itemAr": "بن إثيوبي", "measure": "18 g", "measureAr": "١٨ جم" },
-        { "item": "Water", "itemAr": "مية", "measure": "36 ml", "measureAr": "٣٦ مل" }
+        { "item": "Ethiopian beans", "itemAr": "بن إثيوبي", "measure": "18 g", "measureAr": "18 جم" },
+        { "item": "Water", "itemAr": "مية", "measure": "36 ml", "measureAr": "36 مل" }
       ],
       "steps": [
         "Weigh 18 g and grind just before the shot.",
@@ -33,8 +33,8 @@
       "minutes": 3,
       "serves": "1",
       "ingredients": [
-        { "item": "Double shot", "itemAr": "دبل شوت", "measure": "36 ml", "measureAr": "٣٦ مل" },
-        { "item": "Fresh milk", "itemAr": "حليب طازة", "measure": "160 ml", "measureAr": "١٦٠ مل" }
+        { "item": "Double shot", "itemAr": "دبل شوت", "measure": "36 ml", "measureAr": "36 مل" },
+        { "item": "Fresh milk", "itemAr": "حليب طازة", "measure": "160 ml", "measureAr": "160 مل" }
       ],
       "steps": [
         "Stretch the milk just short of foam.",
@@ -45,7 +45,7 @@
       "id": "v60",
       "section": "coffee",
       "name": "V60 filter",
-      "nameAr": "في ٦٠ فلتر",
+      "nameAr": "في 60 فلتر",
       "area": "Ethiopia",
       "category": "Coffee",
       "local": "img/cup.jpg",
@@ -53,8 +53,8 @@
       "minutes": 4,
       "serves": "1",
       "ingredients": [
-        { "item": "Single origin", "itemAr": "محصول واحد", "measure": "15 g", "measureAr": "١٥ جم" },
-        { "item": "Water at 94C", "itemAr": "مية ٩٤ درجة", "measure": "250 ml", "measureAr": "٢٥٠ مل" }
+        { "item": "Single origin", "itemAr": "محصول واحد", "measure": "15 g", "measureAr": "15 جم" },
+        { "item": "Water at 94C", "itemAr": "مية 94 درجة", "measure": "250 ml", "measureAr": "250 مل" }
       ],
       "steps": [
         "Rinse the paper, then bloom for 40 seconds.",
@@ -73,8 +73,8 @@
       "minutes": 1,
       "serves": "1",
       "ingredients": [
-        { "item": "Coarse grind", "itemAr": "بن مطحون خشن", "measure": "80 g", "measureAr": "٨٠ جم" },
-        { "item": "Cold water", "itemAr": "مية ساقعة", "measure": "1 L", "measureAr": "١ لتر" }
+        { "item": "Coarse grind", "itemAr": "بن مطحون خشن", "measure": "80 g", "measureAr": "80 جم" },
+        { "item": "Cold water", "itemAr": "مية ساقعة", "measure": "1 L", "measureAr": "1 لتر" }
       ],
       "steps": [
         "Steep sixteen hours in the cold room.",
@@ -93,8 +93,8 @@
       "minutes": 24,
       "serves": "1 loaf",
       "ingredients": [
-        { "item": "Stone milled flour", "itemAr": "دقيق مطحون على الحجر", "measure": "500 g", "measureAr": "٥٠٠ جم" },
-        { "item": "Natural leaven", "itemAr": "خمير طبيعي", "measure": "100 g", "measureAr": "١٠٠ جم" }
+        { "item": "Stone milled flour", "itemAr": "دقيق مطحون على الحجر", "measure": "500 g", "measureAr": "500 جم" },
+        { "item": "Natural leaven", "itemAr": "خمير طبيعي", "measure": "100 g", "measureAr": "100 جم" }
       ],
       "steps": [
         "Ferment the dough a full day, folding every hour for the first four.",
@@ -113,8 +113,8 @@
       "minutes": 18,
       "serves": "1",
       "ingredients": [
-        { "item": "Laminated dough", "itemAr": "عجين مورق", "measure": "3 folds", "measureAr": "٣ طوّات" },
-        { "item": "Cultured butter", "itemAr": "زبدة مخمّرة", "measure": "82%", "measureAr": "٨٢٪" }
+        { "item": "Laminated dough", "itemAr": "عجين مورق", "measure": "3 folds", "measureAr": "3 طوّات" },
+        { "item": "Cultured butter", "itemAr": "زبدة مخمّرة", "measure": "82%", "measureAr": "82٪" }
       ],
       "steps": [
         "Rest the dough overnight between the folds.",
@@ -133,7 +133,7 @@
       "minutes": 20,
       "serves": "1 tray",
       "ingredients": [
-        { "item": "Olive oil", "itemAr": "زيت زيتون", "measure": "80 ml", "measureAr": "٨٠ مل" },
+        { "item": "Olive oil", "itemAr": "زيت زيتون", "measure": "80 ml", "measureAr": "80 مل" },
         { "item": "Rosemary", "itemAr": "روزماري", "measure": "2 sprigs", "measureAr": "غصنين" }
       ],
       "steps": [
@@ -154,7 +154,7 @@
       "serves": "1",
       "ingredients": [
         { "item": "Enriched dough", "itemAr": "عجين بالزبدة واللبن", "measure": "1 roll", "measureAr": "رول واحد" },
-        { "item": "Cinnamon sugar", "itemAr": "سكر وقرفة", "measure": "40 g", "measureAr": "٤٠ جم" }
+        { "item": "Cinnamon sugar", "itemAr": "سكر وقرفة", "measure": "40 g", "measureAr": "40 جم" }
       ],
       "steps": [
         "Roll the dough with cinnamon sugar and cut thick.",
@@ -173,8 +173,8 @@
       "minutes": 22,
       "serves": "1",
       "ingredients": [
-        { "item": "Dark chocolate", "itemAr": "شوكولاتة غامق", "measure": "70%", "measureAr": "٧٠٪" },
-        { "item": "Butter", "itemAr": "زبدة", "measure": "120 g", "measureAr": "١٢٠ جم" }
+        { "item": "Dark chocolate", "itemAr": "شوكولاتة غامق", "measure": "70%", "measureAr": "70٪" },
+        { "item": "Butter", "itemAr": "زبدة", "measure": "120 g", "measureAr": "120 جم" }
       ],
       "steps": [
         "Melt the chocolate over a bain-marie and fold it into the eggs.",
@@ -193,7 +193,7 @@
       "minutes": 30,
       "serves": "1",
       "ingredients": [
-        { "item": "Cocoa sponge", "itemAr": "إسفنج كاكاو", "measure": "3 layers", "measureAr": "٣ طبقات" },
+        { "item": "Cocoa sponge", "itemAr": "إسفنج كاكاو", "measure": "3 layers", "measureAr": "3 طبقات" },
         { "item": "Ganache", "itemAr": "جاناش", "measure": "dark", "measureAr": "غامق" }
       ],
       "steps": [
@@ -213,7 +213,7 @@
       "minutes": 12,
       "serves": "1",
       "ingredients": [
-        { "item": "Brown butter", "itemAr": "زبدة بنّية", "measure": "80 g", "measureAr": "٨٠ جم" },
+        { "item": "Brown butter", "itemAr": "زبدة بنّية", "measure": "80 g", "measureAr": "80 جم" },
         { "item": "Sea salt", "itemAr": "ملح بحري", "measure": "pinch", "measureAr": "رشة" }
       ],
       "steps": [
@@ -233,7 +233,7 @@
       "minutes": 25,
       "serves": "1",
       "ingredients": [
-        { "item": "Pistachio paste", "itemAr": "معجون فستق", "measure": "60 g", "measureAr": "٦٠ جم" },
+        { "item": "Pistachio paste", "itemAr": "معجون فستق", "measure": "60 g", "measureAr": "60 جم" },
         { "item": "Shortcrust", "itemAr": "عجين سابل", "measure": "1 base", "measureAr": "قاعدة واحدة" }
       ],
       "steps": [
