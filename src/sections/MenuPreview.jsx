@@ -42,7 +42,7 @@ export default function MenuPreview({ menu, source }) {
 
 // ستة أطباق من أقسام مختلفة عشان الشبكة تبان منيو مش قسم واحد.
 function previewPicks(menu) {
-  const order = ["burgers", "pizza", "sandwiches", "sides", "sweets"];
+  const order = ["coffee", "bakery", "sweets"];
   const picks = [];
   // الأولوية في كل قسم للطبق اللي ليه صورة، وبعدين نكمّل بالكلام.
   order.forEach((key) => {
