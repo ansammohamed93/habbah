@@ -24,7 +24,6 @@ export const PHOTOS = {
   croissant: "img/croissant.jpg",
   cookie: "img/cookie.jpg",
   cake: "img/cake.jpg",
-  brownie: "img/brownie.jpg",
 };
 
 export const PLATES = new Set(Object.keys(PHOTOS));
