@@ -1,9 +1,9 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { content as ar } from "../content/ar/index.js";
-import { content as en } from "../content/en/index.js";
+import { copy as ar } from "../content/ar/index.js";
+import { copy as en } from "../content/en/index.js";
 
 const LangContext = createContext(null);
-const STORE_KEY = "habbah:lang";
+const STORE_KEY = "forn:lang";
 
 export function LangProvider({ children }) {
   const [lang, setLang] = useState(() => {
@@ -11,7 +11,7 @@ export function LangProvider({ children }) {
     return window.localStorage.getItem(STORE_KEY) || "ar";
   });
 
-  // A detail page sets its own title; null means the site's base title.
+  // صفحة الطبق بتحط عنوانها بنفسها؛ null معناها عنوان الموقع الأساسي.
   const [pageTitle, setPageTitle] = useState(null);
 
   useEffect(() => {

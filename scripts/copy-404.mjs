@@ -1,27 +1,17 @@
-// GitHub Pages serves 404.html for any unknown path. Copy the built index into
-// 404.html, and give every route its own directory so a direct hit answers 200.
-import { copyFileSync, mkdirSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { items } from "../src/content/items.js";
+// GitHub Pages بيقدّم 404.html لأي مسار مش موجود. فبنسجّل كل مسار حقيقي
+// كمجلد فيه index.html، والمسار بيرد 200 والتطبيق بيفتح على الصفحة الصح.
+import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const docs = join(root, "docs");
-const index = join(docs, "index.html");
+const routes = ["menu", "story", "reviews", "visit"];
 
-if (!existsSync(index)) {
-  console.error("docs/index.html is missing, run vite build first");
-  process.exit(1);
+// كل طبق في النسخة المحفوظة بياخد مجلده، عشان رابط الطبق المباشر يرد 200.
+const snapshot = JSON.parse(readFileSync("src/api/snapshot.json", "utf8"));
+const dishRoutes = snapshot.menu.map((dish) => `menu/${dish.id}`);
+
+for (const route of [...routes, ...dishRoutes]) {
+  mkdirSync(`docs/${route}`, { recursive: true });
+  copyFileSync("docs/index.html", `docs/${route}/index.html`);
 }
 
-copyFileSync(index, join(docs, "404.html"));
-
-const routes = ["menu", "box", "story", "visit", ...items.map((i) => "menu/" + i.slug)];
-
-for (const route of routes) {
-  const dir = join(docs, route);
-  mkdirSync(dir, { recursive: true });
-  copyFileSync(index, join(dir, "index.html"));
-}
-
-console.log("docs/404.html plus " + routes.length + " route entries written");
+copyFileSync("docs/index.html", "docs/404.html");
+console.log(`docs/404.html plus ${routes.length + dishRoutes.length} route entries written`);

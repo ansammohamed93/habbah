@@ -1,10 +1,15 @@
+// بيانات المكان الثابتة: التواصل والعنوان والمواعيد. مكان واحد للتعديل.
 export const site = {
-  name: "Ansam Mohamed",
   phone: "+20 115 398 2442",
   phoneHref: "tel:+201153982442",
-  whatsapp: "201153982442",
+  whatsapp: "https://wa.me/201153982442",
+  order: "https://wa.me/201153982442?text=",
   email: "ansammohamed93@gmail.com",
-  address: "الإسكندرية، مصر",
+  map: "https://maps.google.com/?q=Alexandria,+Egypt",
+  addressAr: "الإسكندرية، مصر",
   addressEn: "Alexandria, Egypt",
-  mapQuery: "Alexandria, Egypt",
+  hoursAr: ["كل يوم · ٧ الصبح — ١١ بالليل"],
+  hoursEn: ["Daily · 7 AM — 11 PM"],
+  roastAr: ["التحميص كل تلاتاء وجمعة الصبح"],
+  roastEn: ["Roasting Tuesday and Friday mornings"],
 };

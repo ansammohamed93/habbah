@@ -3,23 +3,23 @@ import { useEffect, useRef, useState } from "react";
 import { useLang } from "../hooks/useLang.jsx";
 import { useTheme } from "../hooks/useTheme.jsx";
 import { useScrolled } from "../hooks/useScrolled.js";
+import { site } from "../content/site.js";
 import "../styles/header.css";
 
 const ROUTES = [
   ["home", "/"],
   ["menu", "/menu"],
-  ["box", "/box"],
   ["story", "/story"],
-  ["contact", "/visit"],
+  ["reviews", "/reviews"],
+  ["visit", "/visit"],
 ];
 
 export default function Header() {
-  const { t, toggle, isAr } = useLang();
+  const { t, isAr, toggle } = useLang();
   const { isDark, toggle: toggleTheme } = useTheme();
-  const scrolled = useScrolled(10);
+  const scrolled = useScrolled(16);
   const [open, setOpen] = useState(false);
   const headerRef = useRef(null);
-  const sheetRef = useRef(null);
   const { pathname } = useLocation();
   const overHero = pathname === "/" && !scrolled;
 
@@ -28,12 +28,7 @@ export default function Header() {
     if (!open) return;
     const close = () => setOpen(false);
     const onKey = (e) => { if (e.key === "Escape") close(); };
-    const onDown = (e) => {
-      const inside =
-        (headerRef.current && headerRef.current.contains(e.target)) ||
-        (sheetRef.current && sheetRef.current.contains(e.target));
-      if (!inside) close();
-    };
+    const onDown = (e) => { if (headerRef.current && !headerRef.current.contains(e.target)) close(); };
     window.addEventListener("scroll", close, { passive: true });
     window.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onDown);
@@ -47,17 +42,20 @@ export default function Header() {
   useEffect(() => { setOpen(false); }, [pathname]);
 
   return (
-    <>
-    <header className={"header " + (scrolled ? "is-scrolled" : "") + (overHero ? " header--hero" : "")} ref={headerRef}>
+    <header
+      className={["header", scrolled ? "is-solid" : "", overHero ? "is-over" : ""].join(" ").trim()}
+      ref={headerRef}
+    >
       <div className="container header__inner">
         <Link to="/" className="header__brand" onClick={() => setOpen(false)}>
-          <strong>{t.common.shopName}</strong>
-          <i className="header__dot" aria-hidden="true" />
+          <span className="header__mark" aria-hidden="true" />
+          <span className="header__name">
+            <strong>{t.common.name}</strong>
+            <small>{t.common.suffix}</small>
+          </span>
         </Link>
 
-        <nav
-          className={"header__nav " + (open ? "is-open" : "")}
-        >
+        <nav className={"header__nav " + (open ? "is-open" : "")}>
           {ROUTES.map(([key, to]) => (
             <NavLink
               key={key}
@@ -83,22 +81,23 @@ export default function Header() {
             aria-label={isDark ? t.common.themeToLight : t.common.themeToDark}
           >
             {isDark ? (
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="4.2" />
                 <path d="M12 3.2v1.6M12 19.2v1.6M3.2 12h1.6M19.2 12h1.6M5.8 5.8l1.1 1.1M17.1 17.1l1.1 1.1M18.2 5.8l-1.1 1.1M6.9 17.1l-1.1 1.1" />
               </svg>
             ) : (
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M20.6 14.4A8.6 8.6 0 1 1 9.6 3.4a7 7 0 0 0 11 11Z" />
               </svg>
             )}
           </button>
-          <Link to="/box" className="btn btn--primary btn--sm">{t.common.order}</Link>
+          <a className="btn btn--ember btn--sm header__order" href={site.order} target="_blank" rel="noreferrer">
+            {t.common.order}
+          </a>
           <button
             type="button"
             className="header__burger"
             aria-expanded={open}
-            aria-controls="site-sheet"
             aria-label={t.common.menu}
             onClick={() => setOpen((o) => !o)}
           >
@@ -107,23 +106,5 @@ export default function Header() {
         </div>
       </div>
     </header>
-
-    <div id="site-sheet" className={"sheet" + (open ? " is-open" : "")} ref={sheetRef}>
-      {ROUTES.map(([key, to]) => (
-        <NavLink
-          key={key}
-          to={to}
-          end={to === "/"}
-          className="sheet__link"
-          onClick={() => setOpen(false)}
-        >
-          {t.nav[key]}
-        </NavLink>
-      ))}
-      <Link to="/box" className="sheet__cta" onClick={() => setOpen(false)}>
-        {t.common.order}
-      </Link>
-    </div>
-    </>
   );
 }

@@ -1,0 +1,245 @@
+{
+  "builtAt": "2026-12-11",
+  "menu": [
+    {
+      "id": "espresso",
+      "section": "coffee",
+      "name": "Espresso",
+      "nameAr": "إسبريسو",
+      "area": "Ethiopia",
+      "category": "Coffee",
+      "local": "img/cup.jpg",
+      "image": "img/cup.jpg",
+      "minutes": 2,
+      "serves": "1",
+      "ingredients": [
+        { "item": "Ethiopian beans", "itemAr": "بن إثيوبي", "measure": "18 g", "measureAr": "١٨ جم" },
+        { "item": "Water", "itemAr": "مية", "measure": "36 ml", "measureAr": "٣٦ مل" }
+      ],
+      "steps": [
+        "Weigh 18 g and grind just before the shot.",
+        "Pull 36 ml in 27 seconds and serve in a warmed cup."
+      ]
+    },
+    {
+      "id": "flat-white",
+      "section": "coffee",
+      "name": "Flat white",
+      "nameAr": "فلات وايت",
+      "area": "Ethiopia",
+      "category": "Coffee",
+      "local": "img/cup.jpg",
+      "image": "img/cup.jpg",
+      "minutes": 3,
+      "serves": "1",
+      "ingredients": [
+        { "item": "Double shot", "itemAr": "دبل شوت", "measure": "36 ml", "measureAr": "٣٦ مل" },
+        { "item": "Fresh milk", "itemAr": "حليب طازة", "measure": "160 ml", "measureAr": "١٦٠ مل" }
+      ],
+      "steps": [
+        "Stretch the milk just short of foam.",
+        "Pour the shot first, then the milk, and serve at once."
+      ]
+    },
+    {
+      "id": "v60",
+      "section": "coffee",
+      "name": "V60 filter",
+      "nameAr": "في ٦٠ فلتر",
+      "area": "Ethiopia",
+      "category": "Coffee",
+      "local": "img/cup.jpg",
+      "image": "img/cup.jpg",
+      "minutes": 4,
+      "serves": "1",
+      "ingredients": [
+        { "item": "Single origin", "itemAr": "محصول واحد", "measure": "15 g", "measureAr": "١٥ جم" },
+        { "item": "Water at 94C", "itemAr": "مية ٩٤ درجة", "measure": "250 ml", "measureAr": "٢٥٠ مل" }
+      ],
+      "steps": [
+        "Rinse the paper, then bloom for 40 seconds.",
+        "Pour in three stages and finish the drawdown by three minutes."
+      ]
+    },
+    {
+      "id": "cold-brew",
+      "section": "coffee",
+      "name": "Cold brew",
+      "nameAr": "كولد برو",
+      "area": "Brazil",
+      "category": "Coffee",
+      "local": "img/cup.jpg",
+      "image": "img/cup.jpg",
+      "minutes": 1,
+      "serves": "1",
+      "ingredients": [
+        { "item": "Coarse grind", "itemAr": "بن مطحون خشن", "measure": "80 g", "measureAr": "٨٠ جم" },
+        { "item": "Cold water", "itemAr": "مية ساقعة", "measure": "1 L", "measureAr": "١ لتر" }
+      ],
+      "steps": [
+        "Steep sixteen hours in the cold room.",
+        "Filter twice and serve over one large cube."
+      ]
+    },
+    {
+      "id": "sourdough",
+      "section": "bakery",
+      "name": "Sourdough loaf",
+      "nameAr": "رغيف ساوردو",
+      "area": "Alexandria",
+      "category": "Bakery",
+      "local": "img/bread.jpg",
+      "image": "img/bread.jpg",
+      "minutes": 24,
+      "serves": "1 loaf",
+      "ingredients": [
+        { "item": "Stone milled flour", "itemAr": "دقيق مطحون على الحجر", "measure": "500 g", "measureAr": "٥٠٠ جم" },
+        { "item": "Natural leaven", "itemAr": "خمير طبيعي", "measure": "100 g", "measureAr": "١٠٠ جم" }
+      ],
+      "steps": [
+        "Ferment the dough a full day, folding every hour for the first four.",
+        "Bake on stone at 250C and rest an hour before cutting."
+      ]
+    },
+    {
+      "id": "croissant",
+      "section": "bakery",
+      "name": "Butter croissant",
+      "nameAr": "كرواسون بالزبدة",
+      "area": "Alexandria",
+      "category": "Bakery",
+      "local": "img/croissant.jpg",
+      "image": "img/croissant.jpg",
+      "minutes": 18,
+      "serves": "1",
+      "ingredients": [
+        { "item": "Laminated dough", "itemAr": "عجين مورق", "measure": "3 folds", "measureAr": "٣ طوّات" },
+        { "item": "Cultured butter", "itemAr": "زبدة مخمّرة", "measure": "82%", "measureAr": "٨٢٪" }
+      ],
+      "steps": [
+        "Rest the dough overnight between the folds.",
+        "Bake at 200C until the layers open, and cool on a rack."
+      ]
+    },
+    {
+      "id": "focaccia",
+      "section": "bakery",
+      "name": "Rosemary focaccia",
+      "nameAr": "فوكاتشيا بالروزماري",
+      "area": "Alexandria",
+      "category": "Bakery",
+      "local": "img/loaf.jpg",
+      "image": "img/loaf.jpg",
+      "minutes": 20,
+      "serves": "1 tray",
+      "ingredients": [
+        { "item": "Olive oil", "itemAr": "زيت زيتون", "measure": "80 ml", "measureAr": "٨٠ مل" },
+        { "item": "Rosemary", "itemAr": "روزماري", "measure": "2 sprigs", "measureAr": "غصنين" }
+      ],
+      "steps": [
+        "Dimple the dough in the tray and let it rise once more.",
+        "Bake hot, then finish with oil and salt."
+      ]
+    },
+    {
+      "id": "roll",
+      "section": "bakery",
+      "name": "Cinnamon roll",
+      "nameAr": "سينامون رول",
+      "area": "Alexandria",
+      "category": "Bakery",
+      "local": "img/croissant.jpg",
+      "image": "img/croissant.jpg",
+      "minutes": 16,
+      "serves": "1",
+      "ingredients": [
+        { "item": "Enriched dough", "itemAr": "عجين بالزبدة واللبن", "measure": "1 roll", "measureAr": "رول واحد" },
+        { "item": "Cinnamon sugar", "itemAr": "سكر وقرفة", "measure": "40 g", "measureAr": "٤٠ جم" }
+      ],
+      "steps": [
+        "Roll the dough with cinnamon sugar and cut thick.",
+        "Bake until the centre is just set, then glaze warm."
+      ]
+    },
+    {
+      "id": "brownie",
+      "section": "sweets",
+      "name": "Dark chocolate brownie",
+      "nameAr": "براوني شوكولاتة غامق",
+      "area": "Alexandria",
+      "category": "Sweets",
+      "local": "img/brownie.jpg",
+      "image": "img/brownie.jpg",
+      "minutes": 22,
+      "serves": "1",
+      "ingredients": [
+        { "item": "Dark chocolate", "itemAr": "شوكولاتة غامق", "measure": "70%", "measureAr": "٧٠٪" },
+        { "item": "Butter", "itemAr": "زبدة", "measure": "120 g", "measureAr": "١٢٠ جم" }
+      ],
+      "steps": [
+        "Melt the chocolate over a bain-marie and fold it into the eggs.",
+        "Pull the tray while the centre is still soft."
+      ]
+    },
+    {
+      "id": "cake",
+      "section": "sweets",
+      "name": "Chocolate cake slice",
+      "nameAr": "سلايس كيك شوكولاتة",
+      "area": "Alexandria",
+      "category": "Sweets",
+      "local": "img/cake.jpg",
+      "image": "img/cake.jpg",
+      "minutes": 30,
+      "serves": "1",
+      "ingredients": [
+        { "item": "Cocoa sponge", "itemAr": "إسفنج كاكاو", "measure": "3 layers", "measureAr": "٣ طبقات" },
+        { "item": "Ganache", "itemAr": "جاناش", "measure": "dark", "measureAr": "غامق" }
+      ],
+      "steps": [
+        "Bake the sponge the day before so it slices clean.",
+        "Fill with ganache and cut to order."
+      ]
+    },
+    {
+      "id": "cookie",
+      "section": "sweets",
+      "name": "Sea salt cookie",
+      "nameAr": "كوكيز بالملح البحري",
+      "area": "Alexandria",
+      "category": "Sweets",
+      "local": "img/cookie.jpg",
+      "image": "img/cookie.jpg",
+      "minutes": 12,
+      "serves": "1",
+      "ingredients": [
+        { "item": "Brown butter", "itemAr": "زبدة بنّية", "measure": "80 g", "measureAr": "٨٠ جم" },
+        { "item": "Sea salt", "itemAr": "ملح بحري", "measure": "pinch", "measureAr": "رشة" }
+      ],
+      "steps": [
+        "Rest the dough overnight in the cold room.",
+        "Bake until the edge sets and the middle still gives."
+      ]
+    },
+    {
+      "id": "slice",
+      "section": "sweets",
+      "name": "Pistachio slice",
+      "nameAr": "سلايس فستق",
+      "area": "Alexandria",
+      "category": "Sweets",
+      "local": "img/cookie.jpg",
+      "image": "img/cookie.jpg",
+      "minutes": 25,
+      "serves": "1",
+      "ingredients": [
+        { "item": "Pistachio paste", "itemAr": "معجون فستق", "measure": "60 g", "measureAr": "٦٠ جم" },
+        { "item": "Shortcrust", "itemAr": "عجين سابل", "measure": "1 base", "measureAr": "قاعدة واحدة" }
+      ],
+      "steps": [
+        "Blind bake the base, then spread the pistachio while warm.",
+        "Cool completely before cutting."
+      ]
+    }
+  ]
+}

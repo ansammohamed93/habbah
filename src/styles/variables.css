@@ -1,70 +1,45 @@
+/* لوحة الألوان: تحميص — بني غامق، وكراميل. غيّر قيمة واحدة والموقع كله يتبعها. */
 :root {
-  --font-display: "Amiri", "Fraunces", Georgia, serif;
-  --font-body: "Noto Sans Arabic", "Cairo", system-ui, sans-serif;
+  color-scheme: light;
 
-  --bg: #f6ede1;
-  --bg-alt: #efe3d3;
-  --surface: #fbf5ec;
-  --surface-2: #f2e8db;
-  --surface-3: #e8dac7;
+  --font-body: "Cairo", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Cairo", "Segoe UI", system-ui, -apple-system, sans-serif;
 
-  --text: #241812;
-  --text-soft: #6b5a4c;
-  --border: rgba(36, 24, 18, .14);
+  --bg: #ece5da;
+  --bg-2: #e2d9cb;
+  --surface: #f6f0e6;
+  --text: #1a1410;
+  --muted: #6d5f51;
+  --line: rgba(26, 20, 16, .14);
+  --ink: #17100b;
+  --ember: #9c6a35;
+  --ember-hot: #b8823f;
+  --on-ember: #fdf6ec;
+  --on-ink: #f2e6d5;
+  --cream: #ded2c1;
+  --shadow: 0 30px 70px -50px rgba(23, 19, 16, .7);
 
-  --primary: #241812;
-  --primary-dark: #120b07;
-  --primary-soft: rgba(36, 24, 18, .06);
-  --on-primary: #f6ede1;
-
-  --accent: #a8663a;
-  --accent-soft: rgba(168, 102, 58, .12);
-  --terracotta: #9a3f2c;
-
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --pill: 999px;
-
-  --shadow-sm: none;
-  --shadow-md: none;
-
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 18px;
-  --space-5: 26px;
-  --space-6: 36px;
-  --space-7: 52px;
-  --space-8: 72px;
-
-  --container: 1120px;
-  --gutter: clamp(18px, 4vw, 44px);
-  --header-h: 76px;
-  --ease: cubic-bezier(.22, .61, .36, 1);
-  --ring: 0 0 0 3px rgba(168, 102, 58, .22);
+  --gutter: clamp(18px, 4vw, 56px);
+  --container: 1240px;
+  --header-h: 74px;
+  --radius: 4px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
 }
 
 [data-theme="dark"] {
-  --bg: #1b120d;
-  --bg-alt: #150e0a;
-  --surface: #221711;
-  --surface-2: #2a1d15;
-  --surface-3: #32241a;
-
-  --text: #f4ece1;
-  --text-soft: #bfa892;
-  --border: rgba(244, 236, 225, .14);
-
-  --primary: #f4ece1;
-  --primary-dark: #fffaf2;
-  --primary-soft: rgba(244, 236, 225, .07);
-  --on-primary: #1b120d;
-
-  --accent: #c08352;
-  --accent-soft: rgba(192, 131, 82, .16);
-  --terracotta: #d07a5c;
-
-  --ring: 0 0 0 3px rgba(192, 131, 82, .28);
+  color-scheme: dark;
+  --bg: #100b08;
+  --bg-2: #17100b;
+  --surface: #1c1410;
+  --text: #f2e6d5;
+  --muted: #a3907c;
+  --line: rgba(242, 230, 213, .16);
+  --ink: #080605;
+  --ember: #c9924f;
+  --ember-hot: #e3bd8a;
+  --on-ember: #17100b;
+  --on-ink: #f2e6d5;
+  --cream: #221810;
+  --shadow: 0 30px 70px -50px rgba(0, 0, 0, .9);
 }
